@@ -1,0 +1,4 @@
+number,client,currency,issued_on,due_on,amount,reference
+INV-1001,Acme Studio,EUR,2026-01-05,2026-02-04,1200.00,Website redesign
+INV-1002,Acme Studio,EUR,2026-02-01,2026-03-03,750.50,Retainer March
+INV-1003,Bright Owl Ltd,USD,2026-01-20,2026-02-19,420.00,Logo pack

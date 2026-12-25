@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test the CLI
+        run: |
+          python -m receiptlark --version | grep -q llnzfr
+          python -m receiptlark --db /tmp/smoke.db init
+          python -m receiptlark --db /tmp/smoke.db invoice import examples/invoices.csv --confirm
+          python -m receiptlark --db /tmp/smoke.db bank import examples/bank.csv --account CHECKING --confirm
+          python -m receiptlark --db /tmp/smoke.db match suggest --as-of 2026-03-31
+          python -m receiptlark --db /tmp/smoke.db aging --as-of 2026-03-31

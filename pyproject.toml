@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "receiptlark"
+version = "1.0.0"
+description = "Local, offline receivables desk: invoices, bank CSV reconciliation, promises to pay and aging. Watermark: llnzfr."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "llnzfr" }]
+keywords = ["receivables", "invoices", "reconciliation", "cli", "sqlite", "offline", "freelancers"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Environment :: Console",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.scripts]
+receiptlark = "receiptlark.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
